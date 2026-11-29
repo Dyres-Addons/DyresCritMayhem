@@ -15,8 +15,8 @@ tested. CurseForge project 1764318.
 | Author shown | Dyre, set through the CurseForge account's username |
 | License | MIT License |
 | Logo | artwork/dyres-crit-mayhem-logo.png (1024 x 1024) |
-| Source | https://github.com/jbedworth/DyresCritMayhem |
-| Issues | https://github.com/jbedworth/DyresCritMayhem/issues |
+| Source | https://github.com/Dyres-Addons/DyresCritMayhem |
+| Issues | https://github.com/Dyres-Addons/DyresCritMayhem/issues |
 | Donation | Ko-fi, https://ko-fi.com/dyre_janelle (the project's Donation field) |
 | Relations | Required dependencies: Dyre's Toolkit (`dyres-toolkit`) and Dyre's Sounds (`dyres-sounds`). Each upload sets them (`RELATIONS` in scripts/publish_curseforge.py); the project's Default Relations should list the same two. |
 | Game versions | Each upload: Classic Era 1.15.9 and WoW: Forever (scripts/publish_curseforge.py). Not Anniversary: the TOC does not list its Interface, and it is not tested there. |
@@ -116,5 +116,5 @@ Let me know what you think!
 
 Dyre's AddOns are free. If you enjoy them, you can support them on Ko-fi: https://ko-fi.com/dyre_janelle
 
-Source, issues, and license (MIT): https://github.com/jbedworth/DyresCritMayhem
+Source, issues, and license (MIT): https://github.com/Dyres-Addons/DyresCritMayhem
 ```
