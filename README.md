@@ -9,8 +9,8 @@ theme to turn every effect off. It never changes
 your volume or sound. The one game setting it changes is the violence level,
 and only with an 18+ theme turned up (see Intensity).
 
-For World of Warcraft Classic Era and Anniversary. WoW: Forever support is
-built but unconfirmed until Forever launches (see Compatibility).
+For World of Warcraft Classic Era and WoW: Forever (no records on Forever;
+see Compatibility).
 
 ## The mayhem
 
@@ -127,8 +127,7 @@ account without the box shows Tame.
 - `/dcm unlock` and `/dcm lock`: move the record pop (with all of Dyre's
   AddOns' frames); `/dcm reset` puts the pop back.
 - `/dcm resetrecords`, and `/dcm debug` for diagnostics. `/dcm probe` logs
-  what the game tells AddOns about hits for 3 minutes (for WoW: Forever's
-  launch day).
+  what the game tells AddOns about hits for 3 minutes, for troubleshooting.
 - `/critmayhem` works the same, in case another AddOn uses `/dcm`.
 
 ## Requirements
@@ -140,9 +139,13 @@ account without the box shows Tame.
 
 The CurseForge app installs both with it.
 
+To hide the login message, turn off **Welcome messages at login** on the
+Dyre's AddOns page (Dyre's Toolkit 2.14.0 or newer). Problems still show.
+
 ## Compatibility
 
-- **Classic Era and Anniversary**: everything, from the combat log.
+- **Classic Era**: everything, from the combat log. Anniversary is not
+  tested.
 - **WoW: Forever**: the combat log is closed to AddOns there, so DCM reads
   the game's combat text instead. Your crits are detected on your target,
   your focus, and nameplates: best solo, where every crit on an enemy is
@@ -153,14 +156,14 @@ The CurseForge app installs both with it.
   settings are greyed (their tooltip says why), and `/dcm` opens the
   settings; `/dcm records` shows the records window, which says so.
 
-Verified in client: nothing yet (0.1.0 is in development).
-
-Not yet verified: everything in TESTING.md's checklist.
+Verified in client: the effects, sounds, and records on Classic Era, and the
+effects on WoW: Forever, where every hit amount on an enemy is hidden from
+AddOns. Still open: the items in TESTING.md's checklist.
 
 ## Support
 
-Dyre's Crit Mayhem is free. If you enjoy it, you can support its development
-on Ko-fi: https://ko-fi.com/dyre_janelle
+Dyre's AddOns are free. If you enjoy them, you can support them on Ko-fi:
+https://ko-fi.com/dyre_janelle
 
 ## License
 
