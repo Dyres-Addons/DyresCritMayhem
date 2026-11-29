@@ -167,6 +167,6 @@ https://ko-fi.com/dyre_janelle
 
 ## License
 
-MIT License, Copyright (c) 2026 John Bedworth. The splatter textures and the
+MIT License, Copyright (c) 2026 Dyre. The splatter textures and the
 logo are original art under the same license. The sounds belong to Dyre's
 Sounds and its licenses.

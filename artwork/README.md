@@ -44,4 +44,4 @@ Keep this directory out of the runtime release ZIP; the TOC uses a built-in
 client icon (Ability_Rogue_Eviscerate).
 
 This artwork is covered by the repository's MIT License. Copyright (c) 2026
-John Bedworth. Include the applicable license notice with distributed copies.
+Dyre. Include the applicable license notice with distributed copies.

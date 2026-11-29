@@ -571,8 +571,7 @@ commands `/dcm` and `/critmayhem` (backup); chat prefix `DCM:`.
 - README.md (players), TESTING.md (method, source evidence, in-client
   checklist), docs/RELEASE_PLAN.md, docs/CURSEFORGE_LISTING.md, CHANGELOG.md.
   Documentation describes design and rules; no dated status reports.
-- MIT License; the public author name is `Dyre`, LICENSE keeps John
-  Bedworth. TOC `## Group: DyresToolkit` nests DCM under the toolkit in the
+- MIT License; the public author name is `Dyre`, LICENSE keeps Dyre. TOC `## Group: DyresToolkit` nests DCM under the toolkit in the
   AddOn list; `## Category: Combat` matches the CurseForge main category.
 - Add no other runtime assets without agreement. Text is LF under
   .gitattributes. Git origin: none yet (the author creates the repository).
