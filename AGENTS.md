@@ -580,7 +580,7 @@ commands `/dcm` and `/critmayhem` (backup); chat prefix `DCM:`.
 
 - Testing happens on Classic Era 1.15.9 (70003) first; Anniversary 2.5.6
   (70006) next; Forever after launch. Source reviewed in
-  C:\Users\jbed\wow-ui-source (classic_era 8165d4c, classic_anniversary
+  a local wow-ui-source checkout (classic_era 8165d4c, classic_anniversary
   2cfec7c): `C_CombatLog.GetCurrentEventInfo`, `IsCombatLogRestricted`,
   `UNIT_COMBAT`'s payload, `C_ChatInfo.SendChatMessage`, and
   `C_EventUtils` are documented there. Treat client behavior as authoritative.

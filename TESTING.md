@@ -24,7 +24,7 @@ real sounds, layout, taint, or secret values; those need the client.
 
 ## Source evidence
 
-From C:\Users\jbed\wow-ui-source, classic_era (8165d4c, 1.15.9 70003) and
+From a local wow-ui-source checkout, classic_era (8165d4c, 1.15.9 70003) and
 classic_anniversary (2cfec7c, 2.5.6 70006):
 
 - `CombatLogDocumentation.lua`: `C_CombatLog.GetCurrentEventInfo`
