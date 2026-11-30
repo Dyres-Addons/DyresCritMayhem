@@ -306,7 +306,7 @@ local function AddIntensity()
             .. "longer. To turn every effect off, pick the None theme. With an 18+ theme (Brutal, Fel, "
             .. "Naturalist), it also turns up the game's own blood on hit models (its violence level): Low 3, "
             .. "Medium 4, High and Total Mayhem 5. None, or a cute theme, puts your own level back.")
-    -- The toolkit's gold mark at the default (John: "set notches on the
+    -- The toolkit's gold mark at the default (Dyre: "set notches on the
     -- sliders default values").
     if type(DCM.toolkit.AddDefaultTick) == "function" then
         DCM.toolkit.AddDefaultTick(intensity, {min = 1, max = #DCM.INTENSITIES,

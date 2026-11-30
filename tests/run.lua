@@ -1874,7 +1874,7 @@ test("Naturalist, box clear (the default): claws, bites, and splatter mixed for 
     shift(druid, 24858)
     equal(clawed(druid, function() druid.swing(PLAYER, ENEMY, 50, true) end), true, "Moonkin: claws too")
     equal(clawed(druid, function() druid.swing(ENEMY, PLAYER, 50, true) end), false,
-        "on you: Brutal's splatter (John: \"effects on me retain the brutal effect\")")
+        "on you: Brutal's splatter (Dyre: \"effects on me retain the brutal effect\")")
     equal(fixture({db = {clawsInForm = "yes"}}).db().clawsInForm, false, "repaired")
 end)
 test("the Claws only in Cat or Bear form row sits under the theme and is live only on Naturalist", function()
@@ -3164,7 +3164,7 @@ test("Forever, in a group: crits on your target and enemy nameplates play by the
     state.friendly = {nameplate5 = true}
     state.emit("UNIT_COMBAT", "nameplate5", "WOUND", "CRITICAL", 320, 4)
     state.emit("UNIT_COMBAT", "focus", "WOUND", "CRITICAL", 330, 4)
-    equal(#state.splats(), 3, "a friendly nameplate is a bystander's crit (John); never focus")
+    equal(#state.splats(), 3, "a friendly nameplate is a bystander's crit (Dyre); never focus")
     state.now = state.now + 1
     state.cast("player", 133)
     state.emit("UNIT_COMBAT", "target", "WOUND", "CRITICAL", 900, 4)
@@ -3227,7 +3227,7 @@ test("Era: groupmates' crits on your target and nearby enemies play by the setti
     state.now = state.now + 1
     state.spell(MATE, NEAR, "Mortal Strike", 900, true, "SPELL_DAMAGE", 1)
     equal(#state.splats(), 2, "nameplate gone")
-    -- A friendly nameplate is a bystander's: its crit plays as others' (John:
+    -- A friendly nameplate is a bystander's: its crit plays as others' (Dyre:
     -- "put the crit splatter from other's crits back"), never a record.
     state.friendly = {nameplate3 = true}
     state.plates.nameplate3 = "Player-1-0043"

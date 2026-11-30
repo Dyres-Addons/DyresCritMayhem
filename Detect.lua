@@ -117,7 +117,7 @@ end
 -- Records need the ability's name and a readable amount: from the combat
 -- log, or guessed from combat text (UNIT_COMBAT) while solo. Combat text's
 -- amounts can be secret: WoW: Forever build 70938 hides every one in
--- combat (John's /dcm probe, 2026-11-16: 996 of 996 hits), and its
+-- combat (Dyre's /dcm probe, 2026-11-16: 996 of 996 hits), and its
 -- damage meter gives only per-spell totals after a fight, never a largest
 -- hit. So combat text keeps records only after a readable amount on an
 -- enemy (DCM.amountsReadable, the latest one seen wins); until then, and

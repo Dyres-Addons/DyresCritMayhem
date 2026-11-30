@@ -38,7 +38,7 @@ commands `/dcm` and `/critmayhem` (backup); chat prefix `DCM:`.
     not"; `DCM.FeralCrit`, below) draws `brutal.beast`, Naturalist's claw,
     bite, and splatter mix in Brutal's red and run chances; always on,
     no setting.
-  - **Variants of Brutal** (John, 2026-11-17: "pivot the themes to be
+  - **Variants of Brutal** (Dyre, 2026-11-17: "pivot the themes to be
     variants of Brutal that stylize the baseline effects, instead of being a
     completely different set ... Brutal is neutral, keeps the default
     effects looking default. But picking a theme puts me 'in
@@ -252,7 +252,7 @@ commands `/dcm` and `/critmayhem` (backup); chat prefix `DCM:`.
   (`taken`). Settings: `spray` "Hit effects on enemies" and `hitsOnYou`
   "Hit effects on you", per character, default on. Styles are data in
   Themes.lua `DCM.HIT_STYLES` (physical, impact, frost, fire, arcane,
-  shadow, nature, holy (as arcane, gold; John: "drop the circle-halo"), heal: textures, colors, blend, size, motion);
+  shadow, nature, holy (as arcane, gold; Dyre: "drop the circle-halo"), heal: textures, colors, blend, size, motion);
   motions in Effects.lua `HIT_MOTIONS` (spray, burst, flurry, blaze,
   smoke, rise). A variant's `hitStyles` restyle your own hits (see
   Variants of Brutal); `noHits` (Tame) and None show none. Physical
@@ -260,29 +260,29 @@ commands `/dcm` and `/critmayhem` (backup); chat prefix `DCM:`.
   physical. Nature `SPELL_PERIODIC_DAMAGE` shows nothing (the game's own
   poison cloud); Forever's `UNIT_COMBAT` cannot tell ticks apart. Pieces:
   Low 4, Medium 6, High 20, Total Mayhem 56 (2x, 2x, 4x, 8x the first 2,
-  3, 5, 7; John, 2026-11-19: on Medium he "can barely notice" them, then
+  3, 5, 7; Dyre, 2026-11-19: on Medium he "can barely notice" them, then
   2026-11-20: "still too subtle at high and max"), times a style's `count`
   (frost and nature 2.5: fine motes, with small flakes and shards for
-  frost and small sparks for nature; John: "denser ... more subtle", "Do
-  the same for nature"). Spots (John, 2026-11-21: "a 2nd and 3rd affect
+  frost and small sparks for nature; Dyre: "denser ... more subtle", "Do
+  the same for nature"). Spots (Dyre, 2026-11-21: "a 2nd and 3rd affect
   30px above and 30px below it ... crits do all 3 hit boxes; and then
   randomly pick between the 3 for normal hits"): on a nameplate, the
   middle spot, one `SPOT_ABOVE` (40 px) above it and one `SPOT_BELOW`
-  (50 px) below it (John: "Add another 30px to the bottom, and 10px to the
+  (50 px) below it (Dyre: "Add another 30px to the bottom, and 10px to the
   middle"; at full size 71, 111, and 161 px under the plate), scaled by
   distance; a normal hit at one at random, a crit at all three with
   `CRIT_SPOT_COUNT` at each (Low 7, Medium 11, High 36, Total Mayhem 100:
-  John's 100, the rest in the ratio 100 / 56), times the style's count; a
+  Dyre's 100, the rest in the ratio 100 / 56), times the style's count; a
   new record's +3 and the one flash on the middle spot. Your character
   without a plate has one spot (a crit there: `CRIT_SPOT_COUNT` once). A
-  crit (John, after play
+  crit (Dyre, after play
   testing: "crits are not visibly discernable from normal hits") makes them
   60% bigger, sends them 50% farther, and adds the
   style's `flash`, one big piece at the impact that swells 1.5x and fades
   in 0.45 s (a blood burst for physical; a glow or smoke puff in
   the school's colors otherwise); a new record +3; one set per target per 0.1 s unless
   it crits. Anchor: an enemy's nameplate (`C_NamePlate.GetNamePlateForUnit`;
-  secret, missing, or `IsForbidden` skip it), 111 px under its center (John:
+  secret, missing, or `IsForbidden` skip it), 111 px under its center (Dyre:
   "about 2x further down, so it looks like it's coming from the mob", then
   25 px more, "aiming for mid-body instead of on their faces", then 10 px
   more); a
@@ -290,7 +290,7 @@ commands `/dcm` and `/critmayhem` (backup); chat prefix `DCM:`.
   if the client shows one, else UIParent's center, 5% of its height
   below (where the camera keeps your character). Own frame `hitLayer`
   (BACKGROUND), pool of 1200 (one Total Mayhem frost crit is 751 pieces,
-  Spellburst's 1051; it grows only as play needs it). Distance (John: "within 1-3 meters, use the
+  Spellburst's 1051; it grows only as play needs it). Distance (Dyre: "within 1-3 meters, use the
   current size, if the mob is 30m away, it should be much smaller"):
   `DCM.UnitDistance` probes nearest first, CheckInteractDistance 3 and 4
   (about 10 and 28 yd) and `C_Item.IsItemInRange` on LibRangeCheck-3.0's
@@ -298,14 +298,14 @@ commands `/dcm` and `/critmayhem` (backup); chat prefix `DCM:`.
   loaded); the client blocks these in combat for a unit you cannot attack
   (found in client on Forever: ADDON_ACTION_BLOCKED), so in combat
   `UnitDistance` checks `UnitCanAttack` first and skips (full size).
-  `DCM.DistanceScale` (tuned in play, John: "a bit smaller" at 30+,
+  `DCM.DistanceScale` (tuned in play, Dyre: "a bit smaller" at 30+,
   "slightly bigger" up close): 1.15 up to 5 yd, 0.95 at 10, 0.6 at 20,
   0.3 at 30, 0.24 at 40, 0.22 beyond, in a line between; no answer, 1. It scales an
   enemy's pieces, their spread and travel, the flash, and the drop under
   the plate; hits on you stay full size. Unconfirmed in client: the items
   answering, and on Forever. `NAME_PLATE_UNIT_REMOVED` releases a plate's
   effects (`DCM.ReleaseSprays`). The screen splatter and the sounds stay
-  crit-only. `/dcm test [type]` (John: "dcm test <type> ... when blank,
+  crit-only. `/dcm test [type]` (Dyre: "dcm test <type> ... when blank,
   have it continue to rotate"; the one command with a second word:
   fire, frost, arcane, shadow, nature, holy, physical, heal) also plays its school's hit on your target's
   plate, else on you (`DCM.TestHit`). No `PlayerModel` spell visuals:
@@ -365,7 +365,7 @@ commands `/dcm` and `/critmayhem` (backup); chat prefix `DCM:`.
   Spellburst Burst1 and Mote1 light, holy gold and nature green; Naturalist vines.
 - **Never change a CVar but the violence level** (volume and sound mute stay
   out). The first brief said no CVars at all, since the AddOns we studied
-  changed them; John lifted it for gore (2026-11-17, "That is a stupid rule",
+  changed them; Dyre lifted it for gore (2026-11-17, "That is a stupid rule",
   then "Build it anyway" after `violenceLevel` read 5 across a logout):
   `DCM.ApplyGore` (Core.lua) sets `violenceLevel` from the intensity's
   `violence` (Low 3, Medium 4, High and Total Mayhem 5) for a mature theme
@@ -374,7 +374,7 @@ commands `/dcm` and `/critmayhem` (backup); chat prefix `DCM:`.
   cleared puts it back. Runs on login and on the theme, intensity, and 18+
   setters; in combat it waits for `PLAYER_REGEN_ENABLED`; nothing without
   the CVar. Unconfirmed in client: whether the level shows more blood
-  (John saw no change on a plant mob at 5). tests/run.lua fails on any other
+  (Dyre saw no change on a plant mob at 5). tests/run.lua fails on any other
   `SetCVar` and on an `"OnUpdate"` or `pcall` in runtime code.
 
 ### Crit detection (Detect.lua)
@@ -415,12 +415,12 @@ commands `/dcm` and `/critmayhem` (backup); chat prefix `DCM:`.
   work in Forever"; checked against the pinned source 943764493e):
   - `UNIT_COMBAT` (no secret markings), registered for every unit: "WOUND"
     with "CRITICAL" on "target", "focus", or "nameplateN" is a crit on an
-    enemy, only when `UnitCanAttack` says so (John, 2026-11-17: "enemies
-    only"). A wound on a unit you cannot attack is a bystander's (John:
+    enemy, only when `UnitCanAttack` says so (Dyre, 2026-11-17: "enemies
+    only"). A wound on a unit you cannot attack is a bystander's (Dyre:
     a stranger's "bloodsplatter as if they were an enemy mob, and, I liked
     it"): its hit effect only (`PlayHit` kind "others", `bystander`), by
     `othersScope` (your friendly target from My target, any other shown
-    nameplate from Nearby enemies), and a crit as others' crits (John:
+    nameplate from Nearby enemies), and a crit as others' crits (Dyre:
     "put the crit splatter from other's crits back"); never a record or a
     count.
     On the combat log the same: `DCM.BystanderOn` (Detect.lua tracks
@@ -447,14 +447,14 @@ commands `/dcm` and `/critmayhem` (backup); chat prefix `DCM:`.
     `DCM.amountsReadable` (the latest enemy hit's amount, readable or
     secret) gates `RecordsAvailable`/`RecordsGuessed`, and
     `DCM.AmountsHidden()` gives the window its "No records on this client"
-    text (John: "Hide on Forever"). The matching code stays, so a client
+    text (Dyre: "Hide on Forever"). The matching code stays, so a client
     that shows amounts keeps records again. Effects are unchanged.
-  - While `DCM.AmountsHidden()` at login (John, 2026-11-17: "On Forever,
+  - While `DCM.AmountsHidden()` at login (Dyre, 2026-11-17: "On Forever,
     we should disable the show highest crit stuff, since we can't do it"):
     the Records rows (Show new records on screen, Announce in party and
     guild, the toolkit's Record pop size and Reset size, Show records,
     Reset records) are greyed with the tooltip `DCM.AMOUNTS_BLOCKED`
-    (John's words: "Presently, WoW Forever blocks addons ability to read
+    (Dyre's words: "Presently, WoW Forever blocks addons ability to read
     damage amounts you do. If they fix this, we can enable these features
     again."). Options.lua `Block`: checkboxes and sliders through
     `AddModifyPredicate`; button rows ignore it
@@ -462,7 +462,7 @@ commands `/dcm` and `/critmayhem` (backup); chat prefix `DCM:`.
     `InitFrame` and its click emptied; the toolkit's rows are caught by
     wrapping `layout.AddInitializer` (Blizzard's `Settings.CreateSlider`
     adds through the category's layout). Test crit stays. Plain `/dcm`
-    opens the settings instead of the empty window (`DCM.OpenMain`; John:
+    opens the settings instead of the empty window (`DCM.OpenMain`; Dyre:
     "make typing '/dcm' bypass the highest crit screen"); `/dcm records`
     still opens it. Gated on hidden amounts, not on the client.
   - `C_DamageMeter` (SecretWhenInCombat) has per-spell totals per fight but
@@ -498,7 +498,7 @@ commands `/dcm` and `/critmayhem` (backup); chat prefix `DCM:`.
   `DyresCritMayhemDB.pop`, size slider "Record pop size"); its text lives in
   a child that fades, so the widget stays shown for the toolkit's outline.
   While unlocked it shows a sample. DCM never moves or scales it itself.
-- **The Dyre's Toolkit Profile** (Toolkit 2.10.0; John, 2026-11-17:
+- **The Dyre's Toolkit Profile** (Toolkit 2.10.0; Dyre, 2026-11-17:
   "start working on the global 'all Dyre addons settings' syncing with DT's
   profile, so there is one place to go to persist your profile";
   ../DyresToolkit/docs/PROFILES.md). Core.lua `JoinProfile` registers
@@ -514,7 +514,7 @@ commands `/dcm` and `/critmayhem` (backup); chat prefix `DCM:`.
     `records` (this character's own crits: live data, and another
     character's would be false) and `probe` (a `/dcm probe` log for the
     author, runtime data).
-  - Not in a profile: DyresCritMayhemAccountDB, not registered (John:
+  - Not in a profile: DyresCritMayhemAccountDB, not registered (Dyre:
     account-wide is "user-centric, not per character"). It holds the 18+ box
     and `violenceOwn`. The box stays account-wide: it is the player's own
     consent, ticked once for every character (`SetAdult`), and the
@@ -565,7 +565,7 @@ commands `/dcm` and `/critmayhem` (backup); chat prefix `DCM:`.
 - tests/run.lua: the Lua 5.1 mock suite, loading the toolkit's real files
   from ../DyresToolkit when that checkout exists, else from the vendored
   tests/toolkit copy (as in CI). No test checks that the copy matches the
-  checkout (John: a shared resource may change); the tests check behavior. tests/test_*.py: the release helpers and
+  checkout (Dyre: a shared resource may change); the tests check behavior. tests/test_*.py: the release helpers and
   textures. .github/workflows/: CI, opt-in publishing, the approval gate
   check.
 - README.md (players), TESTING.md (method, source evidence, in-client

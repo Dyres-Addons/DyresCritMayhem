@@ -113,7 +113,7 @@ function DCM.Title()
     return Metadata("Title") or DEFAULT_TITLE
 end
 
--- Dyre's Toolkit 2.14.0's "Welcome messages at login" (John, 2026-11-23:
+-- Dyre's Toolkit 2.14.0's "Welcome messages at login" (Dyre, 2026-11-23:
 -- "toggle off our welcome messages unless there is an error/problem").
 -- Without ShowWelcome (an older toolkit, or none), the banner prints as before.
 -- It skips only the banner and the ready line; problems always print.
@@ -471,7 +471,7 @@ function DCM.ReportDebug()
     DCM.Report("debug: since login " .. DCM.RecordCountsText())
 end
 
--- The Dyre's Toolkit Profile (Toolkit 2.10.0; John, 2026-11-17: "one place
+-- The Dyre's Toolkit Profile (Toolkit 2.10.0; Dyre, 2026-11-17: "one place
 -- to go to persist your profile"; ../DyresToolkit/docs/PROFILES.md). DCM's
 -- part is DyresCritMayhemDB: the theme, intensity, stay, others' scope, the
 -- flags, the sound picks, the record pop's place and scale (pop), and the
@@ -479,7 +479,7 @@ end
 -- exported, or imported: records (this character's own crits) and probe
 -- (a /dcm probe log for the author). The account's 18+ box and the
 -- player's own violence level (DyresCritMayhemAccountDB) are not in a
--- profile (John: account-wide is "user-centric, not per character").
+-- profile (Dyre: account-wide is "user-centric, not per character").
 DCM.PROFILE_CHARACTER_KEYS = {"records", "probe"}
 
 -- A full, repaired settings table from any table (empty, partial, older,

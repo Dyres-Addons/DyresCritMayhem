@@ -91,23 +91,23 @@ local SPRAY_SIZE = 34
 -- The body below an enemy's nameplate (author: "about 2x further down, so
 -- it looks like it's coming from the mob, instead of sitting on top of it's
 -- head"), at full size.
--- Then 25 px lower (John, 2026-11-21: "aiming for mid-body instead of on
+-- Then 25 px lower (Dyre, 2026-11-21: "aiming for mid-body instead of on
 -- their faces"), with spots above and below it: a normal hit plays
 -- at one of the three at random, a crit at all three (CRIT_SPOT_COUNT
--- pieces at each; John: "100 pieces at each spot") with one flash on the
--- middle spot. Scaled by distance like the drop. Then (John, 2026-11-21:
+-- pieces at each; Dyre: "100 pieces at each spot") with one flash on the
+-- middle spot. Scaled by distance like the drop. Then (Dyre, 2026-11-21:
 -- "Add another 30px to the bottom, and 10px to the middle"): top 71,
 -- middle 111, bottom 161 px under the plate's center.
 local SPRAY_DROP = -111
 local SPOT_ABOVE = 40
 local SPOT_BELOW = 50
--- Doubled after play testing (John, 2026-11-19: on Medium he "can barely
+-- Doubled after play testing (Dyre, 2026-11-19: on Medium he "can barely
 -- notice the on-mob (and on-me) spatters. Let's double the intensity"),
 -- then 2026-11-20: "still too subtle at high and max ... change the
 -- multiplier to 4x at high, and 8x at max" (of the first 2, 3, 5, 7).
 local HIT_COUNT = {low = 4, medium = 6, high = 20, max = 56}
 -- A crit's pieces at each of its spots, before a style's count: Total
--- Mayhem 100 (John), the others in the same ratio to HIT_COUNT (100 / 56).
+-- Mayhem 100 (Dyre), the others in the same ratio to HIT_COUNT (100 / 56).
 local CRIT_SPOT_COUNT = {low = 7, medium = 11, high = 36, max = 100}
 local HIT_CRIT_SIZE = 1.6
 local HIT_CRIT_REACH = 1.5
