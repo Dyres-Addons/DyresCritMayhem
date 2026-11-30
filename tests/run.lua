@@ -508,6 +508,11 @@ local function fixture(options)
     for _, name in ipairs(options.remove or {}) do env[name] = nil end
     if not options.noToolkit then
         state.toolkitNS = {InitializeMinimap = function() end}
+        -- A toolkit older than 2.10.0 had no Profile section on its page;
+        -- the current Core.lua adds it at PLAYER_LOGIN, from Profiles.lua.
+        if options.noProfiles then
+            state.toolkitNS.AddProfileSettings = function() end
+        end
         env.DyresToolkitDB = {snapToGrid = false}
         -- options.noProfiles: a toolkit older than 2.10.0 (no RegisterProfilePart).
         for _, path in ipairs(TOOLKIT_FILES) do
