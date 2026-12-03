@@ -43,5 +43,30 @@ frost, shadow, arcane), rendered from Themes.lua by
 Keep this directory out of the runtime release ZIP; the TOC uses a built-in
 client icon (Ability_Rogue_Eviscerate).
 
+## Screenshots
+
+In-game captures by the author, in `screenshots/` (listing titles and
+captions are in docs/CURSEFORGE_LISTING.md).
+
+- `screenshots/brutal-blood-rat.png` (WoW: Forever, 2026-11-27; the main
+  gallery image): Brutal at Total Mayhem, blood around a dead Rat and at the
+  screen's edges, a fire glow on the character, no chat. It replaces
+  `brutal-blood.png` in the listing.
+- `screenshots/fel-theme.png` (WoW: Forever, 2026-11-27): Fel, a green ring
+  on the character and purple splatter at the edges, the Rat dead.
+- `screenshots/tame-theme.png` (WoW: Forever, 2026-11-27): Tame, stars,
+  butterflies, and rainbows across the screen. It replaces
+  `tame-butterflies.png` in the listing.
+- `screenshots/brutal-blood-test.png` (WoW: Forever, 2026-11-27; extra):
+  Brutal at Total Mayhem from `/dcm test`, red and purple splatter around a
+  live Rat. Cropped above the chat (the DCM test lines) and Decursive, so
+  the bottom strip with the action bars is gone.
+- `screenshots/brutal-blood.png` (Classic Era, before 0.2.0): melee crits on
+  Brutal. Replaced by `brutal-blood-rat.png`.
+- `screenshots/tame-butterflies.png` (Classic Era, before 0.2.0): Tame's
+  butterflies, stars, and sparkles. Replaced by `tame-theme.png`.
+
+Retake a screenshot when the feature it shows changes visibly.
+
 This artwork is covered by the repository's MIT License. Copyright (c) 2026
 Dyre. Include the applicable license notice with distributed copies.

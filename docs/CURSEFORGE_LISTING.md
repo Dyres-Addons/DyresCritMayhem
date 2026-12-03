@@ -27,15 +27,18 @@ Blood on the mob you hit and splatter on your screen when you crit, or pastel bu
 
 ## Screenshots
 
-Upload the PNGs in artwork/screenshots/ (taken on Classic Era):
+Upload the PNG files in the project's Images (Media) tab, each with its title
+and caption. CurseForge's support pages state no format for these images
+(only the logo must be a PNG), so use the PNGs. The older `brutal-blood.png` and
+`tame-butterflies.png` (Classic Era, before 0.2.0) are replaced; remove them
+from the project's gallery.
 
-| File | Title | Description |
+| File | Title | Caption |
 | --- | --- | --- |
-| artwork/screenshots/brutal-blood.png | Brutal | Melee crits on the Brutal theme (18+): blood splatter, some of it running down the screen. |
-| artwork/screenshots/tame-butterflies.png | Tame | The Tame theme, for everyone: butterflies, stars, and sparkles on your crits. |
-
-Both shots predate 0.2.0 and are to be replaced. The new shot list (2026-11-27)
-is ../screenshots/shotlists/DCM.md.
+| artwork/screenshots/brutal-blood-rat.png | Brutal | Crits on the Brutal theme (18+) splatter blood across your screen, some of it running down. The Intensity slider sets how much you get. |
+| artwork/screenshots/fel-theme.png | Fel | Fel (18+) turns your crits to dark blood, purple, and fel green. |
+| artwork/screenshots/tame-theme.png | Tame | The Tame theme, for everyone: stars, butterflies, and rainbows float across your screen on your crits. |
+| artwork/screenshots/brutal-blood-test.png | Total Mayhem | At Total Mayhem, Brutal crits cover your screen, here in red blood and the black and purple of shadow crits. |
 
 ## Description
 
