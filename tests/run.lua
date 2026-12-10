@@ -659,18 +659,18 @@ end
 
 test("login prints the banner from the TOC and the ready hint", function()
     local state = fixture()
-    equal(state.messages[1], "DCM: Dyre's Crit Mayhem 0.3.6 by Dyre")
+    equal(state.messages[1], "DCM: Dyre's Crit Mayhem " .. state.toc.Version .. " by Dyre")
     contains(state.messages[2], "Type /dcm for your records")
     equal(#state.messages, 2, "nothing else at login")
 end)
 test("the banner follows the toolkit's welcome switch; problems always print", function()
     for _, welcome in ipairs({"absent", true}) do
         local state = fixture({welcome = welcome})
-        equal(state.messages[1], "DCM: Dyre's Crit Mayhem 0.3.6 by Dyre", tostring(welcome))
+        equal(state.messages[1], "DCM: Dyre's Crit Mayhem " .. state.toc.Version .. " by Dyre", tostring(welcome))
         equal(#state.messages, 2, tostring(welcome))
     end
     local state = fixture({noToolkit = true})
-    equal(state.messages[1], "DCM: Dyre's Crit Mayhem 0.3.6 by Dyre", "no toolkit")
+    equal(state.messages[1], "DCM: Dyre's Crit Mayhem " .. state.toc.Version .. " by Dyre", "no toolkit")
     contains(state.last(), "needs Dyre's Toolkit 2.0")
     state = fixture({welcome = false})
     equal(#state.messages, 0, "welcome off: nothing at login")

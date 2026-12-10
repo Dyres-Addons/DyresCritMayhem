@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.7
+### Other changes
+
+- The license now names Dyre as the copyright holder.
+
 ## 0.3.6
 
 ### Other changes
