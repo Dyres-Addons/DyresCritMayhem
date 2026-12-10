@@ -49,7 +49,7 @@ Per-file changelogs need no manual text: each CI upload uses the version's
 `CHANGELOG.md` section, through `release-notes.md`.
 
 ```markdown
-In Classic, a crit is a slightly bigger number floating over the mob, and that's about it. I wanted my crits to look and sound like something actually happened, so I made Dyre's Crit Mayhem. Every hit you land now shows on the mob, and every crit adds a crunch and puts blood on your screen. You pick the theme and how much of it you see, and it keeps your personal records so you know when you just landed your biggest crit yet.
+In Classic, a crit is a slightly bigger number floating over the mob, and that's about it. I wanted my crits to look and sound like something actually happened, so I made Dyre's Crit Mayhem. Every hit you land now shows on the mob, and every crit adds a crunch and puts something more, visual, on your screen. You pick the theme and how much of it you see, and it keeps your personal records so you know when you just landed your biggest crit yet.
 
 A new character starts on Tame at Low, so you won't see any gore until you turn it on. The None theme turns every effect off, and DCM never touches your volume or sound settings.
 
