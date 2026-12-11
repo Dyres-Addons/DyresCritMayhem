@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.8
+### Fixes
+- On WoW: Forever, a new record no longer causes a blocked-action error when the game doesn't let AddOns send chat in a fight. Your own chat still shows the record, and the party and guild message is skipped.
+
 ## 0.3.7
 ### Other changes
 

@@ -126,7 +126,8 @@ local function fixture(options)
     env.IsInGuild = function() return state.guild == true end
     env.C_ChatInfo = {SendChatMessage = function(message, channel)
         state.chat[#state.chat + 1] = {message = message, channel = channel}
-    end}
+    end,
+    InChatMessagingLockdown = function() return state.chatLocked == true end}
     env.BreakUpLargeNumbers = function(value)
         local text = tostring(value)
         local result = text:reverse():gsub("(%d%d%d)", "%1,"):reverse()
@@ -3408,6 +3409,22 @@ test("records go to party and guild when asked, in a group or guild, at most eve
     state.now = state.now + 10
     state.spell(PLAYER, ENEMY, "Fireball", 700, true)
     equal(#state.chat, 4)
+end)
+test("while the game blocks AddOn chat, a record sends nothing and starts no wait", function()
+    local state = fixture()
+    local db = state.db()
+    db.announceParty, db.announceGuild = true, true
+    state.group, state.guild = true, true
+    state.spell(PLAYER, ENEMY, "Fireball", 300, true)
+    state.chatLocked = true
+    state.now = state.now + 1
+    state.spell(PLAYER, ENEMY, "Fireball", 400, true)
+    equal(#state.chat, 0, "dropped in the lockdown")
+    contains(state.last(), "Fireball crit 400", "your chat still says it")
+    state.chatLocked = false
+    state.now = state.now + 1
+    state.spell(PLAYER, ENEMY, "Fireball", 500, true)
+    equal(#state.chat, 2, "the dropped one started no 10 second wait")
 end)
 test("the on-screen pop is a toolkit widget and shows new records when asked", function()
     local state = fixture()

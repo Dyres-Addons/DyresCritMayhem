@@ -42,11 +42,18 @@ function DCM.FormatAmount(amount)
 end
 
 local function SendChat(message, channel)
+    -- Forever blocks chat from AddOns in some fights; a send then is
+    -- ADDON_ACTION_BLOCKED, so the line is dropped.
+    if type(C_ChatInfo) == "table" and type(C_ChatInfo.InChatMessagingLockdown) == "function"
+        and C_ChatInfo.InChatMessagingLockdown() == true then
+        return false
+    end
     if type(C_ChatInfo) == "table" and type(C_ChatInfo.SendChatMessage) == "function" then
         C_ChatInfo.SendChatMessage(message, channel)
     elseif type(SendChatMessage) == "function" then
         SendChatMessage(message, channel)
     end
+    return true
 end
 
 local function ShowPop(title, line)
@@ -77,12 +84,10 @@ local function Announce(record, field, amount, previous)
     local message = "[Crit Mayhem] New personal record: " .. what .. " " .. DCM.FormatAmount(amount) .. "!"
     local sent = false
     if DCM.db.announceParty and type(IsInGroup) == "function" and IsInGroup() then
-        SendChat(message, "PARTY")
-        sent = true
+        sent = SendChat(message, "PARTY") or sent
     end
     if DCM.db.announceGuild and type(IsInGuild) == "function" and IsInGuild() then
-        SendChat(message, "GUILD")
-        sent = true
+        sent = SendChat(message, "GUILD") or sent
     end
     if sent then
         lastAnnounce = GetTime()
