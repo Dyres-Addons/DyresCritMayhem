@@ -144,7 +144,10 @@ commands `/dcm` and `/critmayhem` (backup); chat prefix `DCM:`.
   "(pet)"), and heals (labeled "(heal)") with the heals option. Abilities go
   by name (Classic's combat log has no spell IDs; every rank is one). A new
   record always says so in your own chat; options add party and guild
-  (together at most one every 10 seconds, only in a group or guild) and an
+  (together at most one every 10 seconds, only in a group or guild; the
+  text, "New personal record: Fireball crit 500!", names no AddOn: Dyre,
+  2026-11-28, and 2026-12-11 "Yes, fix it"; skipped while
+  `C_ChatInfo.InChatMessagingLockdown()` is true) and an
   on-screen pop, a Dyre's Toolkit widget. An ability's first hit and first
   crit set the record quietly (DCM's call: otherwise every first swing would
   be "a new record"). A new crit record makes that crit "big": the big sound

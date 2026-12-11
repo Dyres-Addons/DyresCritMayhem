@@ -3401,7 +3401,7 @@ test("records go to party and guild when asked, in a group or guild, at most eve
     equal(#state.chat, 2)
     equal(state.chat[1].channel, "PARTY")
     equal(state.chat[2].channel, "GUILD")
-    equal(state.chat[1].message, "[Crit Mayhem] New personal record: Fireball crit 500!")
+    equal(state.chat[1].message, "New personal record: Fireball crit 500!", "names no AddOn")
     state.now = state.now + 5
     state.spell(PLAYER, ENEMY, "Fireball", 600, true)
     equal(#state.chat, 2, "too soon")

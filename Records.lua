@@ -81,7 +81,7 @@ local function Announce(record, field, amount, previous)
     if GetTime() - lastAnnounce < ANNOUNCE_GAP then
         return
     end
-    local message = "[Crit Mayhem] New personal record: " .. what .. " " .. DCM.FormatAmount(amount) .. "!"
+    local message = "New personal record: " .. what .. " " .. DCM.FormatAmount(amount) .. "!"
     local sent = false
     if DCM.db.announceParty and type(IsInGroup) == "function" and IsInGroup() then
         sent = SendChat(message, "PARTY") or sent
